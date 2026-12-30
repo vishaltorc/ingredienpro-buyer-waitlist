@@ -35,12 +35,12 @@ function gtag(){dataLayer.push(arguments);}
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buyer Waitlist: Verified Food Suppliers in India | IngredienPro</title>
-<meta name="description" content="Join the waitlist for IngredienPro, the B2B platform connecting international buyers with verified Indian food sellers across 88+ categories.">
+<title>Verified Food Suppliers in India: Buyer Early Access | IngredienPro</title>
+<meta name="description" content="Get early access to IngredienPro, the B2B platform connecting international buyers with verified Indian food sellers across 88+ categories.">
 <link rel="canonical" href="https://getingredienpro.com/buyer">
 <meta name="theme-color" content="#12362b">
 <meta property="og:title" content="Meet verified food suppliers in India | IngredienPro">
-<meta property="og:description" content="Join the waitlist for the B2B platform connecting international buyers with verified Indian food sellers.">
+<meta property="og:description" content="Get early access to the B2B platform connecting international buyers with verified Indian food sellers.">
 <meta property="og:image" content="https://getingredienpro.com/assets/img/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAB+0lEQVRIx2P8//8/Ay0BEwONAQsa/8/1A3/vniLCYSyMPELM0toMsrrMbBwkWPD39olf+2YR70BGPjE22zhmuwRmdi6aBNH/T69+bu351hvw5+VdWsbBqzs/pkb/enmPhpH8/9OrP0sK/v/5TSAOMOKIjUlAEtO0f28fM2Ck77+Pr/w4toLTLhavBUwofmISU+Yu24qu5s+vL1VG/399w3TPnyOL/ttGMzIy4QwiRi5+NMdiDxCckXHvz+tHeONARInCuGB8fRefBawqZgwsbBTZ8O0TPgsYufhZdVwosYCRg4dAMmVzzWZgZiHbfCYxJQIWMElrsjmmkmm+oBRhCxgYGFjd81n03BgYGBgZGEkyn906ioGRkbAFTKxsnPGTGc3C/pNkvpAMi00c0UUFMytPVAere/7fB+eJCnt2bo64SUwc3KSVRcz8Yt8mhn6emfLv+U186nhEONLmsSoYEK4PsCXsfwzX9329eYjV2JfJJZtNHCUO/zOzshgHsHkVsQiIE1Xh4AT//vw+vZ7h/Nb/dvFs7vmsht6M7NxMMtrMmvZMvCIk1GgEwJ9fv/bN/nb3nGDOEgZWdlpV+iwPz37Z0E7bVsX/kyv+f3hOy2bLn19/Lu+mbbvo7/NbNG54/fg8KFp2dG86otsvJM0e3IBdSlSBqDJqyLeuAXT3lJ44MxjCAAAAAElFTkSuQmCC">
 <style>
@@ -109,7 +109,7 @@ h1{font-size:clamp(1.8rem,1.15rem + 3vw,3.7rem)}
 .cta[disabled]{cursor:progress;background:#f6a377}
 .cta:focus-visible{outline-color:var(--green-dark)}
 .note a{white-space:nowrap}
-.note{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
+.note{text-wrap:balance;margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
 .error{font-size:13.5px;line-height:1.4;font-weight:500;color:var(--error)}
 .error:empty{display:none}
 .field .error{margin-top:5px}
@@ -272,8 +272,25 @@ h1{font-size:clamp(1.8rem,1.15rem + 3vw,3.7rem)}
 <main>
   <section class="hero">
     <div class="wrap hero-in">
-      <h1>Meet verified food suppliers in <span class="accent">India</span></h1>
-      <p class="lede">Join the waitlist for the B2B food platform where every Indian seller is verified.</p>
+      <h1>Meet verified <span id="what">food</span> suppliers in <span class="accent">India</span></h1>
+      <script>
+      // Match the headline to the ad. Add ?for=spices, ?for=basmati or ?for=coffee to the ad's link;
+      // campaign tags that contain one of these words work too. Anything else keeps "food".
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var ADS = [[/basmati/i, 'basmati rice', 'basmati'], [/\brice\b/i, 'rice', 'rice'], [/coffee/i, 'coffee', 'coffee', 'Tea, coffee and cocoa'], [/spice|masala/i, 'spice', '']];
+        ['for', 'utm_term', 'utm_content', 'utm_campaign', 'c'].some(function (k) {
+          var text = (q.get(k) || '').replace(/[_+-]/g, ' ');
+          return ADS.some(function (ad) {
+            if (!ad[0].test(text)) return false;
+            window.IP_AD = { word: ad[1], find: ad[2], cat: ad[3] };
+            document.getElementById('what').textContent = ad[1];
+            return true;
+          });
+        });
+      })();
+      </script>
+      <p class="lede">Get early access to the B2B food platform where every Indian seller is verified.</p>
 
       <div class="card" id="request">
         <form id="request-form" novalidate data-web3forms-key="8586ddfc-d18b-410f-9474-3d3740c22e04">
@@ -294,9 +311,9 @@ h1{font-size:clamp(1.8rem,1.15rem + 3vw,3.7rem)}
                 </select>
                 <p class="error" id="country-error"></p>
               </div>
-              <button type="button" class="cta" id="next">Join the waitlist</button>
+              <button type="button" class="cta" id="next">Get early access</button>
             </div>
-            <p class="note">Early access is limited. It takes three short steps.</p>
+            <p class="note">Three short steps. We’ll email you when access opens.</p>
           </fieldset>
 
           <fieldset class="step" id="step-2" hidden>
@@ -409,7 +426,7 @@ h1{font-size:clamp(1.8rem,1.15rem + 3vw,3.7rem)}
       <p class="gst-copied" id="gst-copied" role="status"></p>
     </div>
     <div class="foot-side">
-      <a class="cta cta-link" href="#request">Join the waitlist</a>
+      <a class="cta cta-link" href="#request">Get early access</a>
       <p class="policy-links"><a href="privacy-policy">Privacy policy</a><a href="anti-spam-policy">Anti-spam policy</a></p>
     </div>
     <p class="copyright">© 2026 IngredienPro</p>
@@ -582,10 +599,11 @@ window.IP_FREE_EMAIL = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.c
     list.appendChild(li);
   }
   function openList() {
-    var typed = val('product'), hits = search(typed);
+    var typed = val('product'), ad = window.IP_AD && window.IP_AD.find, hits = search(typed || ad || '');
     closeList();
     list.textContent = '';
-    if (!typed) { $('product-count').textContent = ''; return; }
+    if (!typed && ad && window.IP_AD.cat) hits = hits.filter(function (h) { return h.it.cat === window.IP_AD.cat; });
+    if (!typed && !hits.length) { $('product-count').textContent = ''; return; }
     hits.slice(0, 40).forEach(function (h) {
       option(h.it.name, function (li) {
         var name = document.createElement('span'), cat = document.createElement('small');
@@ -595,7 +613,7 @@ window.IP_FREE_EMAIL = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.c
         li.append(name, cat);
       });
     });
-    if (!hits.length || hits[0].rank > 0) option(typed, function (li) {
+    if (typed && (!hits.length || hits[0].rank > 0)) option(typed, function (li) {
       li.className = 'own';
       li.append((hits.length ? 'Something else? Add “' : 'Not in our list yet. Add “') + typed + '”');
     });
@@ -609,6 +627,11 @@ window.IP_FREE_EMAIL = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.c
     list.style.maxHeight = Math.max(188, Math.min(320, bottom - box.getBoundingClientRect().bottom - 14)) + 'px';
   }
   box.addEventListener('input', openList);
+  // From a rice or coffee ad, the matching products are listed as soon as the box is tapped
+  if (window.IP_AD && window.IP_AD.find) {
+    box.placeholder = 'e.g. ' + (window.IP_AD.find === 'coffee' ? 'roasted coffee beans' : search(window.IP_AD.find)[0].it.name.toLowerCase());
+    box.addEventListener('click', function () { if (!val('product')) openList(); });
+  }
   box.addEventListener('blur', closeList);
   list.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep the cursor in the box
   box.addEventListener('keydown', function (e) {
@@ -656,7 +679,8 @@ window.IP_FREE_EMAIL = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.c
     'Europe/Amsterdam': 'Netherlands', 'Europe/Brussels': 'Belgium', 'Europe/Madrid': 'Spain', 'Europe/Rome': 'Italy', 'Europe/Warsaw': 'Poland', 'Asia/Dubai': 'United Arab Emirates', 'Asia/Riyadh': 'Saudi Arabia',
     'Asia/Qatar': 'Qatar', 'Asia/Kuwait': 'Kuwait', 'Asia/Singapore': 'Singapore', 'Asia/Kuala_Lumpur': 'Malaysia', 'Asia/Jakarta': 'Indonesia', 'Asia/Bangkok': 'Thailand', 'Asia/Tokyo': 'Japan', 'Asia/Seoul': 'South Korea',
     'Asia/Shanghai': 'China', 'Asia/Hong_Kong': 'Hong Kong', 'Australia/Sydney': 'Australia', 'Australia/Melbourne': 'Australia', 'Australia/Brisbane': 'Australia', 'Australia/Perth': 'Australia', 'Pacific/Auckland': 'New Zealand',
-    'Africa/Johannesburg': 'South Africa', 'Africa/Nairobi': 'Kenya', 'Africa/Lagos': 'Nigeria', 'Africa/Cairo': 'Egypt'
+    'Africa/Johannesburg': 'South Africa', 'Africa/Nairobi': 'Kenya', 'Africa/Lagos': 'Nigeria', 'Africa/Cairo': 'Egypt',
+    'Asia/Taipei': 'Taiwan', 'Asia/Muscat': 'Oman', 'Asia/Bahrain': 'Bahrain', 'Asia/Macau': 'Macau', 'Asia/Manila': 'Philippines', 'Asia/Ho_Chi_Minh': 'Vietnam', 'Asia/Saigon': 'Vietnam', 'Asia/Jerusalem': 'Israel', 'Asia/Amman': 'Jordan', 'Asia/Beirut': 'Lebanon', 'Asia/Baghdad': 'Iraq', 'Europe/Istanbul': 'Turkey', 'Europe/Zurich': 'Switzerland', 'Europe/Vienna': 'Austria', 'Europe/Stockholm': 'Sweden', 'Europe/Copenhagen': 'Denmark', 'Europe/Oslo': 'Norway', 'Europe/Helsinki': 'Finland', 'Europe/Lisbon': 'Portugal', 'Europe/Athens': 'Greece', 'Asia/Colombo': 'Sri Lanka', 'Asia/Dhaka': 'Bangladesh', 'America/Mexico_City': 'Mexico', 'America/Sao_Paulo': 'Brazil'
   };
   var guess = store(function () { return ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone]; });
   if (guess && COUNTRIES[guess]) $('country').value = guess;
